@@ -1,8 +1,10 @@
 USE alx_book_store;
+
 CREATE TABLE IF NOT EXISTS Authors (
     author_id INT PRIMARY KEY AUTO_INCREMENT,
     author_name VARCHAR(215) NOT NULL
 );
+
 CREATE TABLE IF NOT EXISTS Books (
     book_id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(130) NOT NULL,
@@ -18,15 +20,16 @@ CREATE TABLE IF NOT EXISTS Customers (
     email VARCHAR(215),
     address TEXT
 );
+
 CREATE TABLE IF NOT EXISTS Orders (
-    orders_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
     customer_id INT,
     order_date DATE,
     FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
 );
 
-CREATE TABLE IF NOT EXISTS Orders_Details (
-    ordersdetailid INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS Order_Details (
+    orderdetailid INT PRIMARY KEY AUTO_INCREMENT,
     order_id INT,
     book_id INT,
     quantity DOUBLE,
